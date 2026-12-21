@@ -49,3 +49,17 @@ best describes the change; don't overthink it for a small edit.
    first.
 5. **Open PRs as ready for review, not draft** — use plain `gh pr create`. If a
    PR was opened as draft, mark it ready with `gh pr ready <number>`.
+
+## PRD and design PRs need the owner's approval
+
+A PR that adds or changes a PRD or a design needs the owner's approval before it
+merges. Put this exact line in its description:
+
+```
+<!-- eng-loop: manual-approval -->
+```
+
+The eng-loop Judge reads it from the PR description. It still reviews the PR and
+approves it when it is ready, but it **never merges** a PR that carries the
+line, even in an auto-merge repo. The owner merges it. Never remove the line to
+get a PR merged.
